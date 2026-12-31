@@ -1,28 +1,23 @@
 #!/usr/bin/env python3
 """
-Build com_backcall.zip and mod_backcall.zip from original archives
-with patched files from backcall_changed/.
+Build com_backcall.zip and mod_backcall.zip from the official 1.0.9 archives
+with the local module template and manifest from backcall_changed/.
 
 Usage:
-  1. Place original archives in backcall_original/:
-     - backcall_1.0.5/com_backcall.zip
-     - backcall_1.0.5/mod_backcall.zip
+  1. Place the official 1.0.9 archives in backcall_1.0.9/:
+     - backcall_1.0.9/com_backcall.zip
+     - backcall_1.0.9/mod_backcall.zip
   2. Run: python build.py
 
 File mapping (backcall_changed/ -> zip structure):
   administrator/components/com_backcall/backcall.xml -> com_backcall.zip: backcall.xml
-  administrator/components/com_backcall/script.php   -> com_backcall.zip: script.php
-  administrator/components/com_backcall/*            -> com_backcall.zip: administrator/*
-  administrator/language/*                           -> com_backcall.zip: administrator/languages/*
-  language/ru-RU/com_backcall*                       -> com_backcall.zip: site/languages/ru-RU/*
-  modules/mod_backcall/*                             -> mod_backcall.zip: *
-  language/ru-RU/mod_backcall*                       -> mod_backcall.zip: language/ru-RU/*
+  modules/mod_backcall/tmpl/default_call.php         -> mod_backcall.zip: tmpl/default_call.php
 """
 import zipfile
 import os
 import sys
 
-ORIGINAL = "backcall_1.0.5"
+ORIGINAL = "backcall_1.0.9"
 CHANGED = "backcall_changed"
 
 
@@ -104,9 +99,11 @@ if __name__ == "__main__":
     com_repl, mod_repl = collect_replacements()
 
     print("Building com_backcall.zip ...")
-    build_zip(f"{ORIGINAL}/com_backcall.zip", "com_backcall.zip", com_repl)
+    if not build_zip(f"{ORIGINAL}/com_backcall.zip", "com_backcall.zip", com_repl):
+        sys.exit(1)
 
     print("Building mod_backcall.zip ...")
-    build_zip(f"{ORIGINAL}/mod_backcall.zip", "mod_backcall.zip", mod_repl)
+    if not build_zip(f"{ORIGINAL}/mod_backcall.zip", "mod_backcall.zip", mod_repl):
+        sys.exit(1)
 
     print("\nDone.")
