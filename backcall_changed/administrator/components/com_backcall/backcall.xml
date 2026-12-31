@@ -4,10 +4,10 @@
     <creationDate>2022-10-07</creationDate>
     <copyright>2022 Владимир</copyright>
     <license>GNU General Public License версии 2 или более поздней; Смотрите LICENSE.txt</license>
-    <author>Владимир</author>
+    <author>Владимир Егоров</author>
     <authorEmail>mail@sitogon.ru</authorEmail>
     <authorUrl>https://sitogon.ru</authorUrl>
-    <version>1.0.5</version>
+    <version>1.0.9</version>
     <namespace path="src">Backcall\Component\Backcall</namespace>
     <install>
         <sql>
